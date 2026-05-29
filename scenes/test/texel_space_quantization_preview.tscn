@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://bfufgnq45rchq"]
+
+[ext_resource type="Material" uid="uid://c5d0ecpgej2ro" path="res://materials/test/texel_quantized_floor_cyan.tres" id="2_floor_cyan"]
+[ext_resource type="Material" path="res://materials/test/texel_quantized_floor_blue.tres" id="3_floor_blue"]
+[ext_resource type="Material" path="res://materials/test/texel_quantized_red.tres" id="5_red"]
+[ext_resource type="Material" uid="uid://k7gl56bh1wkt" path="res://materials/test/texel_lamp_emissive.tres" id="6_lamp"]
+[ext_resource type="Material" path="res://materials/test/texel_matte_black.tres" id="7_black"]
+[ext_resource type="Shader" uid="uid://b50tp41gpw38u" path="res://shaders/texel_space_quantization_test.gdshader" id="7_cymv4"]
+[ext_resource type="Script" uid="uid://ddsibjngsawmj" path="res://scripts/texel_quantization_preview_controls.gd" id="8_controls"]
+
+[sub_resource type="Environment" id="Environment_black"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.028, 0.036, 0.052, 1)
+ambient_light_energy = 0.16
+glow_intensity = 0.26
+glow_strength = 0.84
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_patch_large"]
+size = Vector2(2.55, 1.55)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_patch_mid"]
+size = Vector2(1.7, 1.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cube_top"]
+size = Vector3(1.34, 0.12, 1.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cube_edge_x"]
+size = Vector3(1.34, 1.34, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cube_edge_z"]
+size = Vector3(0.12, 1.34, 1.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lamp_body"]
+size = Vector3(1.65, 0.16, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lamp_strip"]
+size = Vector3(1.44, 0.04, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stand"]
+size = Vector3(0.06, 2.1, 0.06)
+
+[sub_resource type="TorusMesh" id="TorusMesh_cymv4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5q7ft"]
+render_priority = 0
+shader = ExtResource("7_cymv4")
+shader_parameter/albedo = Color(0.08, 0.58, 0.72, 1)
+shader_parameter/uv1_scale = Vector2(1, 1)
+shader_parameter/uv1_offset = Vector2(0, 0)
+shader_parameter/texel_grid_size = Vector2(360, 240)
+shader_parameter/enable_block_noise = true
+shader_parameter/pixel_block_strength = 0.48
+shader_parameter/roughness = 0.92
+shader_parameter/light_bands = 4.0
+shader_parameter/attenuation_power = 0.35
+shader_parameter/band_bias = -0.02999999999999997
+shader_parameter/band_contrast = 2.5
+
+[node name="TexelSpaceQuantizationPreview" type="Node3D" unique_id=823543016]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=595298541]
+environment = SubResource("Environment_black")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=521089131]
+transform = Transform3D(0.913546, -0.136965, 0.382984, 0, 0.941942, 0.335777, -0.406737, -0.306792, 0.860733, 3.15, 2.28, 4.35)
+current = true
+fov = 41.0
+
+[node name="SteppedSpotLight" type="SpotLight3D" parent="." unique_id=1136502056]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.0633178, 4.292044, -0.7589824)
+light_color = Color(0.82, 0.96, 1, 1)
+light_energy = 17.8
+shadow_enabled = true
+shadow_bias = 0.025
+spot_range = 10.3
+spot_angle = 44.5
+spot_angle_attenuation = 0.0
+script = ExtResource("8_controls")
+overall_texel_detail = 12.0
+light_bands = 4.0
+band_bias = -0.02999999999999997
+normal_wrap = 0.0
+pixel_block_strength = 0.48
+
+[node name="CyanReceiver_LargeEditablePatch" type="MeshInstance3D" parent="." unique_id=787185996]
+transform = Transform3D(4.6709423, 0, -0.5781436, 0, 1, 0, 0.6564582, 0, 4.113705, -0.95, 0.006, -0.58)
+mesh = SubResource("PlaneMesh_patch_large")
+surface_material_override/0 = ExtResource("2_floor_cyan")
+
+[node name="BlueReceiver_SecondaryPatch" type="MeshInstance3D" parent="." unique_id=1292041559]
+transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, -0.44598562, 0.009, 1.5650997)
+mesh = SubResource("PlaneMesh_patch_mid")
+surface_material_override/0 = ExtResource("3_floor_blue")
+
+[node name="A_Block" type="Node3D" parent="." unique_id=1158977810]
+transform = Transform3D(0.9135454, 0, -0.40673664, 0, 1, 0, 0.40673664, 0, 0.9135454, 1.25, 0.67, -0.08)
+
+[node name="RedTopCap" type="MeshInstance3D" parent="A_Block" unique_id=602000283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+mesh = SubResource("BoxMesh_cube_top")
+surface_material_override/0 = ExtResource("5_red")
+
+[node name="RedFrontRim" type="MeshInstance3D" parent="A_Block" unique_id=283167423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.67)
+mesh = SubResource("BoxMesh_cube_edge_x")
+surface_material_override/0 = ExtResource("5_red")
+
+[node name="RedLeftRim" type="MeshInstance3D" parent="A_Block" unique_id=1792713332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.67, 0, 0)
+mesh = SubResource("BoxMesh_cube_edge_z")
+surface_material_override/0 = ExtResource("5_red")
+
+[node name="RedRightRim" type="MeshInstance3D" parent="A_Block" unique_id=1720930419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.67, 0, 0)
+mesh = SubResource("BoxMesh_cube_edge_z")
+surface_material_override/0 = ExtResource("5_red")
+
+[node name="LightBar" type="Node3D" parent="." unique_id=1831565754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 1.9525394, -0.96)
+
+[node name="BlackHousing" type="MeshInstance3D" parent="LightBar" unique_id=2114428776]
+mesh = SubResource("BoxMesh_lamp_body")
+surface_material_override/0 = ExtResource("7_black")
+
+[node name="EmissiveStrip" type="MeshInstance3D" parent="LightBar" unique_id=90413449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.095, 0.13)
+mesh = SubResource("BoxMesh_lamp_strip")
+surface_material_override/0 = ExtResource("6_lamp")
+
+[node name="LightStand" type="MeshInstance3D" parent="." unique_id=1748409767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.62, 0.7525395, -1.08)
+mesh = SubResource("BoxMesh_stand")
+surface_material_override/0 = ExtResource("7_black")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=552437272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7445194, 0, 1.3848097)
+mesh = SubResource("TorusMesh_cymv4")
+surface_material_override/0 = SubResource("ShaderMaterial_5q7ft")

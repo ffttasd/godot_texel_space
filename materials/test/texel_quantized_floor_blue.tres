@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/texel_space_quantization_test.gdshader" id="1_shader"]
+
+[resource]
+resource_name = "TexelQuantizedFloorBlue"
+shader = ExtResource("1_shader")
+shader_parameter/albedo = Color(0.02, 0.12, 0.52, 1)
+shader_parameter/uv1_scale = Vector2(1, 1)
+shader_parameter/uv1_offset = Vector2(0, 0)
+shader_parameter/texel_grid_size = Vector2(14, 10)
+shader_parameter/pixel_block_strength = 0.18
+shader_parameter/roughness = 0.92
+shader_parameter/light_bands = 3.0
+shader_parameter/attenuation_power = 0.72
+shader_parameter/band_bias = 0.04
+shader_parameter/band_contrast = 1.0

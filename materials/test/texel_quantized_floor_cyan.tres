@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c5d0ecpgej2ro"]
+
+[ext_resource type="Shader" uid="uid://b50tp41gpw38u" path="res://shaders/texel_space_quantization_test.gdshader" id="1_shader"]
+
+[resource]
+resource_name = "TexelQuantizedFloorCyan"
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/albedo = Color(0.06, 0.58, 0.72, 1)
+shader_parameter/uv1_scale = Vector2(1, 1)
+shader_parameter/uv1_offset = Vector2(0, 0)
+shader_parameter/texel_grid_size = Vector2(135.90001, 90.600006)
+shader_parameter/pixel_block_strength = 0.35
+shader_parameter/roughness = 0.92
+shader_parameter/light_bands = 4.0
+shader_parameter/attenuation_power = 0.35
+shader_parameter/band_bias = 0.04
+shader_parameter/band_contrast = 2.5

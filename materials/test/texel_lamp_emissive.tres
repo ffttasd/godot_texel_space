@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://k7gl56bh1wkt"]
+
+[resource]
+resource_name = "TexelLampEmissive"
+shading_mode = 0
+albedo_color = Color(0.86, 0.98, 1, 1)
